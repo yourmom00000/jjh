@@ -19,11 +19,13 @@ jobs:
       - name: Install Android SDK 36
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36"
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Fix gradle.properties and permissions
+        run: |
+          sed -i '/org.gradle.java.home/d' gradle.properties
+          chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :doom:assembleDebug
+        run: ./gradlew :doom:assembleDebug -Dorg.gradle.java.home=$JAVA_HOME
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v6
